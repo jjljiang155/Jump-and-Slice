@@ -1,16 +1,9 @@
 {
   "dependencies": {
-    "com.google.external-dependency-manager": "1.2.162",
-    "com.unity.ads": "3.5.2",
-    "com.unity.cinemachine": "2.7.1",
-    "com.unity.collab-proxy": "1.2.16",
-    "com.unity.ide.rider": "1.1.4",
-    "com.unity.ide.vscode": "1.2.0",
-    "com.unity.purchasing.udp": "2.1.0",
-    "com.unity.render-pipelines.universal": "7.4.3",
-    "com.unity.test-framework": "1.1.14",
-    "com.unity.textmeshpro": "2.0.1",
-    "com.unity.timeline": "1.2.14",
+    "com.unity.ads.ios-support": "1.0.0",
+    "com.unity.ai.navigation": "1.1.5",
+    "com.unity.render-pipelines.universal": "14.0.10",
+    "com.unity.textmeshpro": "3.0.8",
     "com.unity.ugui": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0",
@@ -43,14 +36,5 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0"
-  },
-  "scopedRegistries": [
-    {
-      "name": "Game Package Registry by Google",
-      "url": "https://unityregistry-pa.googleapis.com",
-      "scopes": [
-        "com.google"
-      ]
-    }
-  ]
+  }
 }

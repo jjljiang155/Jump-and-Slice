@@ -26,7 +26,6 @@ public class TutorialScript : MonoBehaviour
 
     private void LateUpdate()
     {
-        print(PlayerSwordController.curSwordSpeed);
         if (Vector3.Distance(playerPos, player.transform.position) > 3 && !step1)
         {
             step1 = true;

@@ -16,7 +16,7 @@
 
 // Code has been refactored and repurposed by Jan Ivar Z. Carlsen,
 // is originally from GPGSAndroidSetupUI.cs in the GPG Unity plug-in.
-
+/*
 #if UNITY_EDITOR
 namespace CloudOnce.Internal.Editor.Utils
 {
@@ -83,3 +83,4 @@ namespace CloudOnce.Internal.Editor.Utils
     }
 }
 #endif
+*/

@@ -1,10 +1,10 @@
-﻿using System.Collections;
+﻿/*using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Advertisements;
 using UnityEngine.SceneManagement;
 
-public class AdController : MonoBehaviour, IUnityAdsListener
+public class AdController : MonoBehaviour//, IUnityAdsListener
 {
     public static AdController AdInstance;
 
@@ -43,7 +43,7 @@ public class AdController : MonoBehaviour, IUnityAdsListener
             Advertisement.Initialize(AppleStore_ID, TestMode); //Turn to false when not testing
         }
 
-        Advertisement.AddListener(this);
+        //Advertisement.AddListener(this);
     }
 
     public void ShowAd(string p)
@@ -81,3 +81,4 @@ public class AdController : MonoBehaviour, IUnityAdsListener
         }
     }
 }
+*/

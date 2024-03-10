@@ -34,7 +34,9 @@ public class GameMenuButtons : MonoBehaviour
     public void WatchAdButton()
     {
         AudioManager.instance.Play("Click");
-        if (!PlayerInfoScript.playerInfo.supporterPackage) AdController.AdInstance.ShowAd("rewardedVideo");
+        if (!PlayerInfoScript.playerInfo.supporterPackage) { 
+            //AdController.AdInstance.ShowAd("rewardedVideo");
+            }
         else
         {
             PlayerInfoScript.playerInfo.lives = 5;

@@ -812,7 +812,7 @@ namespace CloudOnce.Internal.Editor
                 }
                 else
                 {
-                    tmpConfig.GoogleSetupRun = GPGAndroidSetup.DoSetup(tmpConfig.GoogleAppID);
+                    //tmpConfig.GoogleSetupRun = GPGAndroidSetup.DoSetup(tmpConfig.GoogleAppID);
                     GUIUtility.ExitGUI();
                 }
             }

@@ -362,7 +362,7 @@ public class GameController : MonoBehaviour
         if (PlayerInfoScript.playerInfo.timesPlayed == 8 && !PlayerInfoScript.playerInfo.supporterPackage)
         {
             PlayerInfoScript.playerInfo.timesPlayed = 0;
-            AdController.AdInstance.ShowAd("video");
+            //AdController.AdInstance.ShowAd("video");
         }
     }
 
