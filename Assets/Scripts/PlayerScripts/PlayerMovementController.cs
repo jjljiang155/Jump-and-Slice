@@ -13,6 +13,7 @@ public class PlayerMovementController : MonoBehaviour
 
     //Turned on in this script, turned off in playerController
     public GameObject jumpLineRenderer;
+    public Rigidbody rb;
 
     //changed by playerController
     [HideInInspector]
@@ -30,6 +31,8 @@ public class PlayerMovementController : MonoBehaviour
     PlayerAnimationScript playerAnimScript;
 
     public GameObject mainCamera;
+    public GameObject clickedPad;
+    public PlayerJoystickMovement joyStickMovement;
     public GameObject cameraHolder;
 
     void Awake()
@@ -42,7 +45,10 @@ public class PlayerMovementController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        Vector3 scaledMovement = joyStickMovement.scaledMovement;
+        rb.AddForce(scaledMovement * walkSpeed);
+        if(!swinging){this.transform.LookAt (this.transform.position + scaledMovement, Vector3.up);}
+        if (Input.GetMouseButtonDown(0) && !playerController.enemiesOnTile)
         {
             RaycastHit hit;
             //Was Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -62,6 +68,7 @@ public class PlayerMovementController : MonoBehaviour
 
                         playerPos = this.transform.position;
                         endPoint = hit.point;
+                        clickedPad = hit.transform.gameObject;
 
                         jumpTime = 0;
                         StartCoroutine(CalculateJumpHeight(playerPos, endPoint));
@@ -209,8 +216,8 @@ public class PlayerMovementController : MonoBehaviour
         playerAnimScript.jump = true;
 
         if (MenuController.soundEffects) AudioManager.instance.Play("Jump");
-
-        cameraHolder.transform.GetComponent<CameraController>().target = this.transform;
+        print("clickedpad location: " + clickedPad.transform.position);
+        cameraHolder.transform.GetComponent<CameraController>().target = clickedPad.transform;
         cameraHolder.GetComponent<CameraController>().RunWatchPlayer();
     }
 }

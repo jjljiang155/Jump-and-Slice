@@ -160,7 +160,9 @@ PlayerSettings:
   resetResolutionOnWindowResize: 0
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
-  applicationIdentifier: {}
+  applicationIdentifier:
+    Android: com.FathomCreative.SliceyJump
+    iPhone: com.FathomCreative.Slicey-Jump
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -936,7 +938,7 @@ PlayerSettings:
   hmiLogStartupTiming: 0
   hmiCpuConfiguration: 
   apiCompatibilityLevel: 6
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: 52326aad-2a4b-498b-8465-117f4fc674b9
   framebufferDepthMemorylessMode: 0

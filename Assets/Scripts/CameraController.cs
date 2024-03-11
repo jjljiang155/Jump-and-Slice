@@ -15,10 +15,12 @@ public class CameraController : MonoBehaviour
     float zoomFOV = 30;
     public float zoomSpeed;
     public float lookSpeed;
+    public float moveSpeed;
 
     //Given by PlayerMovementController
     //[HideInInspector]
     public Transform target;
+    public Transform player;
     Vector3 relPos;
     //Given by playerController
     [HideInInspector]
@@ -42,11 +44,11 @@ public class CameraController : MonoBehaviour
     {
         if (enemiesOnTile)
         {
-            Vector3 relPos1 = target.position - transform.position;
+            Vector3 relPos1 = player.position - transform.position;
             Quaternion newRot1 = Quaternion.LookRotation(relPos1);
-
+            this.transform.position = Vector3.MoveTowards(transform.position, player.position + closeOffset, moveSpeed * Time.deltaTime);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, newRot1, lookSpeed * Time.deltaTime);
-            print("Watch");
+
         }
         else if (!resetingCamera && !watchingPlayer) StartCoroutine(ResetCamRot());
     }
@@ -78,7 +80,7 @@ public class CameraController : MonoBehaviour
         stopZoom = false;
         while (true)
         {
-            relPos = target.position - transform.position;
+            relPos = player.position - transform.position;
             newRot = Quaternion.LookRotation(relPos);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, newRot, lookSpeed * Time.deltaTime);
             if (stopZoom) break;
@@ -110,6 +112,5 @@ public class CameraController : MonoBehaviour
         else if (rows == 4) startPos.position = new Vector3(0, rows * 18, rows * -23f);
         else if (rows == 5) startPos.position = new Vector3(0, rows * 15, rows * -23f);
         this.transform.position = startPos.position;
-        print(startPos.position);
     }
 }

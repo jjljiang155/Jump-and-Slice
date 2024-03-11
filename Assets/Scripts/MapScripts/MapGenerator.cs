@@ -89,8 +89,6 @@ public class MapGenerator : MonoBehaviour
         //Give gameController tileholder
         GameController.tileHolder = tileHolder;
 
-        print("Map remade");
-
         StartCoroutine(BuildNavMesh());
     }
 

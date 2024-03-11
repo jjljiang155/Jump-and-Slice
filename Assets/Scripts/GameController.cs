@@ -65,7 +65,8 @@ public class GameController : MonoBehaviour
 
     private void Start()
     {
-        if (PlayerInfoScript.playerInfo.lives > 0) NextLevel();
+        //CHANGE THIS VALUE BACK TO > 0 AFTER TESTING
+        if (PlayerInfoScript.playerInfo.lives > -11000) NextLevel();
         else noLivesPanel.SetActive(true);
         levelText.text = curLevel.ToString();
         livesText.text = PlayerInfoScript.playerInfo.lives.ToString();
@@ -153,8 +154,7 @@ public class GameController : MonoBehaviour
         //reset players health to the max health
         player.GetComponent<PlayerController>().health = player.GetComponent<PlayerController>().maxHealth;
         player.GetComponent<PlayerController>().UpdateHealth();
-        print("Max Health: " + player.GetComponent<PlayerController>().maxHealth);
-    }
+            }
 
     IEnumerator AllEnemiesSpawned()
     {

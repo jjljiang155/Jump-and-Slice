@@ -4,12 +4,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using EZCameraShake;
+using UnityEngine.UI;
 
 public class EnemyController : MonoBehaviour
 {
     //read in EnemyHitDetection
     [HideInInspector]
     public float health;
+    public Slider healthSlider;
     public float enemySpeed;
 
     public String enemySound;
@@ -37,6 +39,7 @@ public class EnemyController : MonoBehaviour
     void Start()
     {
         health = GameController.enemyHealth;
+        healthSlider.maxValue = health;
         StartCoroutine(Walk());
 
         this.GetComponent<EnemyFireScript>().curTile = curTile;
@@ -46,6 +49,7 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
+        healthSlider.value = health;   
         //if player isnt equal to null
         if (player != null)
         {

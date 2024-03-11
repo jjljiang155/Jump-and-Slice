@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EZCameraShake;
+using System;
 
 public class PlayerController : MonoBehaviour
 {
     public int maxHealth = 3;
     public int health;
-
+    public float knockBackForce = 10;
     public int shieldTime;
 
     public bool tutorial;
@@ -20,6 +21,8 @@ public class PlayerController : MonoBehaviour
     PlayerMovementController playerMovementController;
     PlayerAnimationScript playerAnimationScript;
     public GameController gameController;
+
+    public Rigidbody rb;
 
     public CameraController camControl;
 
@@ -116,6 +119,7 @@ public class PlayerController : MonoBehaviour
         //If hit by bullet, decrease health and display it on slider
         if (collision.transform.tag == "Bullet")
         {
+            PushBackPlayer(collision.transform.position);
             //if player is not spinning fast enough, take damage
             if (PlayerSwordController.curSwordSpeed < 300 && PlayerSwordController.curSwordSpeed > -300)
             {
@@ -135,6 +139,12 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void PushBackPlayer(Vector3 position)
+    {
+       Vector3 direction = (transform.position - position).normalized;
+       rb.AddForce(direction * knockBackForce, ForceMode.Impulse);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -202,7 +212,6 @@ public class PlayerController : MonoBehaviour
                 //else tell camera to zoom back out to normal zoom
                 if (CheckTileForEnemies(curTile))
                 {
-                    print("Enemy on tile!");
                     camControl.enemiesOnTile = true;
                     enemiesOnTile = true;
                 }
