@@ -9894,7 +9894,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 3
   health: 3
-  knockBackForce: 40
+  knockBackForce: 3
   shieldTime: 8
   tutorial: 0
   curTile: {fileID: 0}
